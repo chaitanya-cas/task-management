@@ -53,4 +53,9 @@ public class TaskServiceImpl implements TaskService {
 		Task task = getTaskById(id);
 		taskRepository.delete(task);
 	}
+	
+	@Override
+	public List<Task> searchTasksByTitle(String title) {
+	    return taskRepository.findByTitleContainingIgnoreCase(title);
+	}
 }

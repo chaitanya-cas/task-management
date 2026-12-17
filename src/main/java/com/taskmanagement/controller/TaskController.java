@@ -70,4 +70,13 @@ public class TaskController {
 
         return ResponseEntity.noContent().build();
     }
+    
+    @GetMapping("/search")
+    public ResponseEntity<List<Task>> searchTasks(
+            @RequestParam String title) {
+
+        List<Task> tasks = taskService.searchTasksByTitle(title);
+
+        return ResponseEntity.ok(tasks);
+    }
 }
